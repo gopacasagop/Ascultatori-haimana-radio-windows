@@ -1,0 +1,70 @@
+{
+  "name": "haimana-radio-windows",
+  "version": "1.0.0",
+  "description": "Haimana Radio • DJ GOP Ovidiu Studio Profesional — Aplicație desktop Windows pentru radio live, chat și mixaj DJ.",
+  "main": "main.js",
+  "homepage": "https://haimanaradio.go.ro",
+  "author": {
+    "name": "DJ GOP Ovidiu",
+    "email": "gopacasagop@gmail.com",
+    "url": "https://haimanaradio.go.ro"
+  },
+  "license": "Proprietary",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^32.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ro.haimanaradio.studio",
+    "productName": "Haimana Radio",
+    "copyright": "Copyright © 2026 DJ GOP Ovidiu • Haimana Radio",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "build/**/*",
+      "renderer/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "publisherName": "DJ GOP Ovidiu",
+      "legalTrademarks": "Haimana Radio • DJ GOP Ovidiu",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Haimana Radio",
+      "artifactName": "Haimana-Radio-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Haimana-Radio-Portable-${version}.exe"
+    }
+  }
+}

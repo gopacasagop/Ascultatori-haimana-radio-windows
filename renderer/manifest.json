@@ -1,0 +1,30 @@
+{
+  "name": "Haimana Radio • DJ GOP Ovidiu Studio Profesional",
+  "short_name": "Haimana Radio",
+  "description": "Aplicație oficială Haimana Radio & Player DJ GOP Ovidiu Studio Profesional. Creată de DJ GOP Ovidiu.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "orientation": "any",
+  "lang": "ro",
+  "icons": [
+    {
+      "src": "icon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
