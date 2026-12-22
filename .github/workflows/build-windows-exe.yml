@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -21,9 +24,10 @@ jobs:
       - name: Instaleaza dependentele (Electron)
         run: npm install
 
-      - name: Construieste executabilele Windows (.exe)
-        run: npm run dist:win
+      - name: Construieste si publica executabilele Windows (.exe)
+        run: npx electron-builder --win --publish always
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CSC_IDENTITY_AUTO_DISCOVERY: false
 
       - name: Incarca executabilele (Artifact)
